@@ -2,18 +2,13 @@ const mongoose = require("mongoose");
 
 const connectToDB = async () => {
   try {
-    await mongoose.connect(
-    `mongodb+srv://tutudacosta996_db_user:${process.env.database_password}@cursonodejs2022.uwvewfz.mongodb.net/?appName=CursoNodeJs2022`,
-    (error) => {
-      if (error) {
-        return console.log("Error to connected from the database! ", error);
-      }
+    const DB_PASS = process.env.DB_PASSWORD
 
-      return console.log("Sucess to connect with database!");
-    }
-  );
+    await mongoose.connect(
+      `mongodb+srv://tutudacosta996_db_user:${encodeURIComponent(DB_PASS)}@cursonodejs2022.uwvewfz.mongodb.net/CursoNodeJs2022`
+    );
   } catch (error) {
-    return console.log("Sucess to connect with database!");
+    console.log("❌ Erro no MongoDB:", error);
   }
 };
 

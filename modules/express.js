@@ -1,26 +1,37 @@
 const express = require("express");
-const UserModel = require('../src/modules/user.model.cjs')
+const UserModel = require("../src/modules/user.model.cjs");
 
 const app = express();
 
+app.use(express.json());
+
 app.get("/home", (req, res) => {
   res.contentType("text/html");
-  res.status(200).send("<h1>Home Page (usando Express)<h1/>");
+  res.status(200).send("<h1>Home Page (usando Express)</h1>");
 });
 
-app.get("/users", (rq, rs) => {
-  rs.contentType("application/json");
-  const users = [
-    { name: "John Doe", email: "johndoe@gmail.com" },
-    { name: "Jane Doe", email: "janedoe@gmail.com" },
-  ];
-  rs.status(200).json(users)
+app.get("/users", async (rq, rs) => {
+  try {
+    const users = await UserModel.find({});
+
+    rs.status(200).json(users)
+  } catch (error) {
+    rs.status(500).json({
+      error: error.message
+    })
+  }
 });
 
-app.post('/users', (rq, rs) => {
-  const user = UserModel.create(rq.body);
-  rs.status(201).json(user)
-})
+app.post("/users", async (rq, rs) => {
+  try {
+    const user = await UserModel.create(rq.body);
+    rs.status(201).json(user);
+  } catch (error) {
+    rs.status(500).json({
+      error: error.message
+    })
+  }
+});
 
 const port = 8080;
 
